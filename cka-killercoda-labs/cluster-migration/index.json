@@ -1,0 +1,36 @@
+{
+    "title": "CKA: Fix a Migrated Kubeadm Cluster",
+    "description": "A single-node kubeadm cluster was migrated to a new machine and broke. Find every stale reference to the old IP and restore the cluster. Includes a bonus apiserver certificate task.",
+    "details": {
+        "intro": {
+            "text": "intro.md",
+            "background": "intro_background.sh"
+        },
+        "steps": [
+            {
+                "title": "Diagnose and fix the IP references",
+                "text": "step1.md",
+                "verify": "step1_verify.sh"
+            },
+            {
+                "title": "Fix the apiserver certificate",
+                "text": "step2.md",
+                "verify": "step2_verify.sh"
+            }
+        ],
+        "finish": {
+            "text": "finish.md"
+        },
+        "assets": {
+            "host01": [
+                {"file": "assets/reset.sh", "target": "/root/reset.sh", "chmod": "+x"}
+            ]
+        }
+    },
+    "backend": {
+        "imageid": "kubernetes-kubeadm-1node"
+    },
+    "interface": {
+        "layout": "terminal"
+    }
+}
